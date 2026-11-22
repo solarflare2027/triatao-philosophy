@@ -28,3 +28,7 @@ body:has(.map-shell) .return-navigation small{font-size:15px;color:#51594d}
  .map-shell .atlas-footer>p,.map-shell .atlas-footer .text-link{font-size:14px}
  body:has(.map-shell) .return-navigation small{font-size:14px}
 }
+
+/* Align every primary fold control to the same right edge. */
+.map-shell .atlas-group > summary{position:relative;padding-right:30px}
+.map-shell .atlas-group > summary > .summary-sign{position:absolute;right:0;top:50%;transform:translateY(-50%);margin:0;width:22px;text-align:center;flex:none}
