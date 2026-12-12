@@ -44,4 +44,10 @@ ssh "${options[@]}" -i "$key" "${remote[@]}" publish < reading.json
   cat "$key"
   printf '%s\n' "$pin" | awk -v host="$host" '{print host,$0}'
 } | pbcopy
-echo '主站已校验。专用配置已复制，请粘贴至 GitHub 的 TRIATAO_READING_SSH。'
+echo '专用配置已复制，请粘贴至 GitHub 的 TRIATAO_READING_SSH。'
+if html=$(curl -fsS --max-time 20 "https://www.triatao.com/read/?reading=$(date +%s)") &&
+    [[ "$html" == *'通过创造，<strong>体验自己</strong>。'* ]]; then
+    echo '公网首页已显示第三句。'
+else
+    echo '仍需复核公网首页。'
+fi

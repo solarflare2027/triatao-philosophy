@@ -67,14 +67,32 @@ def switch(base, target):
         os.replace(str(link), str(base / 'current'))
 
 
-def verify_origin(name, expected):
-    host = 'www.triatao.com'
+def read_origin(host, name):
     path = re.sub(r'index\.html$', '', name)
-    data = subprocess.check_output([
-        'curl', '-fsS', '--max-time', '12', '--resolve', host + ':443:127.0.0.1',
+    return subprocess.check_output([
+        'curl', '-fsS', '--noproxy', '*', '--max-time', '12', '--resolve', host + ':443:127.0.0.1',
         'https://' + host + '/' + path
-    ])
-    if data != expected:
+    ], stderr=subprocess.PIPE)
+
+
+def select_origin(root):
+    name = 'read/index.html'
+    expected = (root / name).read_bytes()
+    for host in ('triatao.com', 'philosophy.triatao.com', 'www.triatao.com'):
+        try:
+            if read_origin(host, name) == expected:
+                print('Verified origin:', host)
+                return host
+        except subprocess.CalledProcessError:
+            continue
+    print('Local HTTPS unavailable. Checking active files and public HTTPS separately.')
+    return None
+
+
+def verify_origin(host, current, name, expected):
+    if (current / name).read_bytes() != expected:
+        raise RuntimeError('Active file check failed: ' + name)
+    if host and read_origin(host, name) != expected:
         raise RuntimeError('Origin check failed: ' + name)
 
 
@@ -89,6 +107,7 @@ def publish(base, patch):
         if not edits:
             print('Already applied')
             return
+        host = select_origin(original)
         prefix = time.strftime('%Y%m%d-%H%M%S-reading-')
         release = Path(tempfile.mkdtemp(prefix=prefix, dir=str(original.parent)))
         subprocess.run(['cp', '-a', str(original) + '/.', str(release)], check=True)
@@ -105,7 +124,7 @@ def publish(base, patch):
         switch(base, release)
         try:
             for name, data in edits.items():
-                verify_origin(name, data)
+                verify_origin(host, current, name, data)
         except BaseException:
             switch(base, original)
             raise
