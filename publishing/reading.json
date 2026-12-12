@@ -1,0 +1,216 @@
+{
+  "read/becoming/identity/index.html": {
+    "before": "a8b5ae7c01ce2439a755952ea370278e73456ab6e6779e75adafa5beec5e43dd",
+    "after": "14f219c0f12af4ba34c8b73a04e5f496c5bc2198258e4f357226f6258b171859",
+    "replace": [
+      [
+        "「通过体验认识自己，通过选择创造自己」",
+        "「通过体验，认识自己。通过选择，创造自己。通过创造，体验自己。」"
+      ]
+    ]
+  },
+  "read/becoming/mechanism/index.html": {
+    "before": "3066d1f816c0485879e02dfac14c6ad9d83688768cfdb921ac717d1026483d0a",
+    "after": "70a15a63ddbe7de4f8bfdffaafd822a40ddf909cddcd45d2c0e08560e36b81d3",
+    "replace": [
+      [
+        "生命的意义在于——通过体验，认识自己；通过选择，创造自己。",
+        "生命的意义在于——<br/>通过体验，认识自己。<br/>通过选择，创造自己。<br/>通过创造，体验自己。"
+      ]
+    ]
+  },
+  "read/concept/flux/index.html": {
+    "before": "9c1ed83248857e83eb770f51bb663c191b5bac174a9b9b648c5d367c9c9d5275",
+    "after": "a0a8ed7e249a8a9c26de0239412bfd7bf3620618ffd78fa1308752a18c289196",
+    "replace": [
+      [
+        "生命的意义在于，通过体验认识自己，通过选择创造自己。",
+        "生命的意义在于——<br/>通过体验，认识自己。<br/>通过选择，创造自己。<br/>通过创造，体验自己。"
+      ]
+    ]
+  },
+  "read/concept/generation/index.html": {
+    "before": "04fec6e382c0c0da6de09f679c9b2fdeab9ce91f8ede2bcc3bcada7fd3d8a3dd",
+    "after": "e65105ffe63f6b63d9ea0f3ec0aa5aea046e1e33ee9ce2a6798d697f119fe0c4",
+    "replace": [
+      [
+        "<span>通过体验认识自己，</span><span>通过选择创造自己。</span>",
+        "<span>通过体验，认识自己。</span><span>通过选择，创造自己。</span><span>通过创造，体验自己。</span>"
+      ]
+    ]
+  },
+  "read/concept/mirror/index.html": {
+    "before": "28d4b68852c88f3acd87bdeabf242b3b2a7812240c57a28dc92a92b44262196a",
+    "after": "fa5afc8bdcc1d77e3bed7c262c25c07e84cd538aa42848704023bf6d90ebdf10",
+    "replace": [
+      [
+        "生命的意义是通过体验认识自己，通过选择创造自己。",
+        "生命的意义在于——<br/>通过体验，认识自己。<br/>通过选择，创造自己。<br/>通过创造，体验自己。"
+      ]
+    ]
+  },
+  "read/concept/polarity/index.html": {
+    "before": "dc213aed5bc75d5120d78cbc9a0fe7b45f7d11195077cc6723e62a37afefff57",
+    "after": "d4430b2ae873aeb881220a3d78fb989c9964407f6cb36f4b85181d07aa0a08d3",
+    "replace": [
+      [
+        "通过体验认识自己，通过选择创造自己。",
+        "通过体验，认识自己。通过选择，创造自己。通过创造，体验自己。"
+      ]
+    ]
+  },
+  "read/concept/recognize/index.html": {
+    "before": "d56f58443f7121b552a25f6f8df19b811f347118b6cbe9164c4d0225e7c59555",
+    "after": "adc53c79a7f225c5897e8b334ab03bbba04388030c35ed90966e0b9de1481dd8",
+    "replace": [
+      [
+        "也仍在通过体验认识自己，通过选择创造自己。",
+        "也仍在通过体验认识自己，通过选择创造自己，通过创造体验自己。"
+      ]
+    ]
+  },
+  "read/concept/unity/index.html": {
+    "before": "31b4a4a81f9b3b5de37d2392045136030de2d0390f8d2ff9489d047b9baa8074",
+    "after": "94e5f9681d2aa472ea407846663ff8abc56204b6244e78231a70b9eb18fd4222",
+    "replace": [
+      [
+        "“通过体验认识自己，通过选择创造自己”",
+        "“通过体验，认识自己。通过选择，创造自己。通过创造，体验自己。”"
+      ]
+    ]
+  },
+  "read/essay/index.html": {
+    "before": "0b3af9678b69aee6ff22d44e6af3c64369f987d32805440aee29fcea280fb89d",
+    "after": "95d9ca823e20d100c4c35a1062b1c9045fb76fe7b750d4fd3caf4aa3efc1bb6f",
+    "replace": [
+      [
+        "生命的意义：通过体验认识自己，通过选择创造自己",
+        "生命的意义：通过体验，认识自己。通过选择，创造自己。通过创造，体验自己。"
+      ],
+      [
+        "生命的意义在于，通过体验认识自己，通过选择创造自己。",
+        "生命的意义在于——<br/>通过体验，认识自己。<br/>通过选择，创造自己。<br/>通过创造，体验自己。"
+      ]
+    ]
+  },
+  "read/index.html": {
+    "before": "17faa4e3ac45aeec7fd681cced5053eb8888fbcf6bedd4876357da45fed08e48",
+    "after": "6f51e7647e5b3f3ab5543ac078ea7dd14fa43257554de0c3599451c6e1995bf5",
+    "replace": [
+      [
+        "<span>通过体验，<strong>认识自己</strong>；</span><span>通过选择，<strong>创造自己</strong>。</span>",
+        "<span>通过体验，<strong>认识自己</strong>。</span><span>通过选择，<strong>创造自己</strong>。</span><span>通过创造，<strong>体验自己</strong>。</span>"
+      ],
+      [
+        "通过体验认识自己，通过选择创造自己，与他人共同推动文明进步。",
+        "通过体验，认识自己。通过选择，创造自己。通过创造，体验自己。与他人共同推动文明进步。"
+      ]
+    ]
+  },
+  "read/knowing/body-self/experience/index.html": {
+    "before": "53a4f0464ca5130c7ace546acb5e32ad0f5348c9670e6cae5db50bf65eb1b9eb",
+    "after": "5e66c0814d9e8137dd041dd5e391e0a9c8db60530aef70d89fb4da7bdae4580b",
+    "replace": [
+      [
+        "这一部看身体在这两件事里做了什么。",
+        "这一部看身体在这个循环里做了什么。"
+      ],
+      [
+        "生命的意义在于通过体验认识自己，通过选择创造自己。",
+        "生命的意义在于——通过体验，认识自己。通过选择，创造自己。通过创造，体验自己。"
+      ]
+    ]
+  },
+  "read/knowing/body-self/recognition/index.html": {
+    "before": "0d597c1f414c447e994f440f1a3327e64bb3f7f7f700e791b49fe0bc023b1391",
+    "after": "651f99de47a0a2569dac7cb0b89467b06cd549eabccb2bc5909b1cebfb32e3dc",
+    "replace": [
+      [
+        "生命的意义在于通过体验认识自己，通过选择创造自己。",
+        "生命的意义在于——通过体验，认识自己。通过选择，创造自己。通过创造，体验自己。"
+      ]
+    ]
+  },
+  "read/knowing/inner-consciousness/integration/index.html": {
+    "before": "cbfdcea46a778e58648500d09115a11624aff6235e1c377ce117d2cd0a9ca8fe",
+    "after": "78e13c2990b77cd38d85bfc633a7dee9c44a50839216455cfbf0e58a6c796428",
+    "replace": [
+      [
+        "我们来到这场模拟，是为了通过体验认识自己，再通过选择，重新创造自己。",
+        "我们来到这场模拟，是为了通过体验认识自己，通过选择创造自己，再通过创造体验自己。"
+      ],
+      [
+        "我们来，是为了通过体验认识自己，\n再通过选择，重新创造自己。",
+        "我们来，是为了\n通过体验，认识自己。\n通过选择，创造自己。\n通过创造，体验自己。"
+      ]
+    ]
+  },
+  "read/practice/exercise/from-choice-to-being/index.html": {
+    "before": "4b74df4c135276814eb2c2b19a58d7511085692d3db0c5de4272f34d11763fe5",
+    "after": "00de5826480ff22e07c6ab2ca82ed85b3d007f2ba187c5e35df39790e8df94ae",
+    "replace": [
+      [
+        "通过体验，我们不断认识自己；通过选择，我们不断创造自己。",
+        "通过体验，认识自己。<br/>通过选择，创造自己。<br/>通过创造，体验自己。"
+      ]
+    ]
+  },
+  "read/practice/index.html": {
+    "before": "fec1bfe03ba2cd0e8622859f3c81c2c585baee7afea12edf17de1a9f1aa01805",
+    "after": "c77439e541b888d51cfa93b4ba642a288ac95ce0aeea404dcad55b4f1155af22",
+    "replace": [
+      [
+        "通过体验认识自己，通过选择创造自己。",
+        "通过体验，认识自己。通过选择，创造自己。通过创造，体验自己。"
+      ]
+    ]
+  },
+  "read/ren/index.html": {
+    "before": "d5603ad6d299a1d2c8f3cdb74809423bf546334541ea3127476901e5a2d6ef34",
+    "after": "6393d8b285e545a99f26f733419214021e5df1f311eec9a9bc3810637fbbb75c",
+    "replace": [
+      [
+        "通过体验，认识自己；<br/>通过选择，创造自己。",
+        "通过体验，认识自己。<br/>通过选择，创造自己。<br/>通过创造，体验自己。"
+      ]
+    ]
+  },
+  "read/start/index.html": {
+    "before": "28522abdaf2ce91598e26c3eca65e67b8e424797345f2a476360a2227e92781b",
+    "after": "e22bf3667d4971b3526402f65dc8de75a7fdc10735bab922f7d535f3bc8399b7",
+    "replace": [
+      [
+        "我选择成为谁？<br/>通过体验认识自己，通过选择创造自己。",
+        "我选择成为谁？<br/>通过体验，认识自己。<br/>通过选择，创造自己。<br/>通过创造，体验自己。"
+      ]
+    ]
+  },
+  "read/tian/index.html": {
+    "before": "beeccf0821278d173021abfd77782bf9031eefd7597283e2124c88ceaaeebf28",
+    "after": "c65e418bb5633b0b3e893956efc3c865b1527e06ab755cf6874b9193f3a96657",
+    "replace": [
+      [
+        "通过体验认识自己，通过选择创造自己。",
+        "通过体验，认识自己。通过选择，创造自己。通过创造，体验自己。"
+      ]
+    ]
+  },
+  "search-catalog.js": {
+    "before": "7a6bf303ba0e2da5722af9e80732212002ec7f95a9b38531ae35e74abd09c696",
+    "after": "a8c82e1bbc16b24e3ba3f752d306279a88ce081324d78bc14b0682f79678638a",
+    "replace": [
+      [
+        "通过体验认识自己，通过选择创造自己，与他人共同推动文明进步。",
+        "通过体验，认识自己。通过选择，创造自己。通过创造，体验自己。与他人共同推动文明进步。"
+      ],
+      [
+        "生命的意义：通过体验认识自己，通过选择创造自己",
+        "生命的意义：通过体验，认识自己。通过选择，创造自己。通过创造，体验自己。"
+      ],
+      [
+        "通过体验，认识自己； 通过选择，创造自己。",
+        "通过体验，认识自己。通过选择，创造自己。通过创造，体验自己。"
+      ]
+    ]
+  }
+}

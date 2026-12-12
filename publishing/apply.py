@@ -1,0 +1,119 @@
+"""Apply a reviewed text patch to the current static reading site."""
+import fcntl
+import hashlib
+import json
+import os
+from pathlib import Path
+import re
+import subprocess
+import sys
+import tempfile
+import time
+
+
+def digest(data):
+    return hashlib.sha256(data).hexdigest()
+
+
+def validate_text(old, new):
+    # Only the line-level formatting used in reading pages may change.
+    def protected(text):
+        text = re.sub(r'</?(?:span|strong|br)\s*/?>', '', text)
+        return re.sub(r'[^<>"\x27\\`&=\r\x00]', '', text)
+
+    if not old or protected(old) != protected(new):
+        raise ValueError('Patch contains unsupported markup or quoting')
+
+
+def prepare(root, patch):
+    pending = {}
+    if not patch or len(patch) > 250:
+        raise ValueError('Invalid page count')
+    for name, entry in patch.items():
+        if not re.fullmatch(r'read/(?:[a-z0-9_-]+/)*index\.html|search-catalog\.js', name):
+            raise ValueError('Invalid reading path')
+        path = root / name
+        if path.resolve(strict=True) != path or not path.is_file():
+            raise ValueError('Expected a regular file')
+        data = path.read_bytes()
+        if digest(data) == entry['after']:
+            continue
+        if digest(data) != entry['before']:
+            raise ValueError('Page changed since review: ' + name)
+        text = data.decode('utf-8')
+        for old, new in entry['replace']:
+            validate_text(old, new)
+            if old not in text:
+                raise ValueError('Missing passage: ' + name)
+            text = text.replace(old, new)
+        if name == 'search-catalog.js':
+            marker = 'export const searchCatalog = '
+            source, sep, body = text.partition(marker)
+            if not sep or not isinstance(json.loads(body.strip().rstrip(';')), list):
+                raise ValueError('Unexpected search data')
+            if not data.decode('utf-8').startswith(source + marker):
+                raise ValueError('Search module header changed')
+        updated = text.encode('utf-8')
+        if digest(updated) != entry['after']:
+            raise ValueError('Unexpected output: ' + name)
+        pending[name] = updated
+    return pending
+
+
+def switch(base, target):
+    with tempfile.TemporaryDirectory(dir=str(base)) as tmp:
+        link = Path(tmp) / 'current'
+        link.symlink_to(target)
+        os.replace(str(link), str(base / 'current'))
+
+
+def verify_origin(name, expected):
+    host = 'www.triatao.com'
+    path = re.sub(r'index\.html$', '', name)
+    data = subprocess.check_output([
+        'curl', '-fsS', '--max-time', '12', '--resolve', host + ':443:127.0.0.1',
+        'https://' + host + '/' + path
+    ])
+    if data != expected:
+        raise RuntimeError('Origin check failed: ' + name)
+
+
+def publish(base, patch):
+    with (base / '.deploy.lock').open('a') as lock:
+        fcntl.flock(lock, fcntl.LOCK_EX)
+        current = base / 'current'
+        original = current.resolve(strict=True)
+        if not current.is_symlink() or original.parent != base / 'releases':
+            raise RuntimeError('Unexpected main site layout')
+        edits = prepare(original, patch)
+        if not edits:
+            print('Already applied')
+            return
+        prefix = time.strftime('%Y%m%d-%H%M%S-reading-')
+        release = Path(tempfile.mkdtemp(prefix=prefix, dir=str(original.parent)))
+        subprocess.run(['cp', '-a', str(original) + '/.', str(release)], check=True)
+        for name, data in edits.items():
+            path = release / name
+            path.write_bytes(data)
+            for suffix in ('.br', '.gz'):
+                cached = Path(str(path) + suffix)
+                if cached.is_file():
+                    cached.unlink()
+        if prepare(release, patch) or current.resolve() != original:
+            raise RuntimeError('Release changed while preparing')
+        print('Previous release:', original.name, flush=True)
+        switch(base, release)
+        try:
+            for name, data in edits.items():
+                verify_origin(name, data)
+        except BaseException:
+            switch(base, original)
+            raise
+        print('Verified', len(edits), 'files in', release.name)
+
+
+if __name__ == '__main__':
+    payload = sys.stdin.buffer.read(2000001)
+    if len(payload) > 2000000:
+        raise ValueError('Patch too large')
+    publish(Path('/var/www/triatao'), json.loads(payload))

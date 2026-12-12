@@ -1,0 +1,43 @@
+name: Publish reading changes
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths: ['publishing/reading.json']
+permissions:
+  contents: read
+concurrency:
+  group: triatao-production-reading
+  cancel-in-progress: false
+jobs:
+  publish:
+    if: github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - name: Fetch the reviewed patch at this commit
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          gh api -H 'Accept: application/vnd.github.raw+json' \
+            "repos/$GITHUB_REPOSITORY/contents/publishing/reading.json?ref=$GITHUB_SHA" > "$RUNNER_TEMP/reading.json"
+      - name: Publish with the restricted reading key
+        env:
+          CONNECTION: ${{ secrets.TRIATAO_READING_SSH }}
+        run: |
+          set -euo pipefail
+          if [[ -z "$CONNECTION" ]]; then
+            echo '::notice::Set TRIATAO_READING_SSH and rerun this workflow to publish.'
+            exit 1
+          fi
+          umask 077
+          work=$(mktemp -d)
+          trap 'rm -rf "$work"' EXIT
+          host=$(head -n 1 <<< "$CONNECTION")
+          [[ "$host" =~ ^[a-zA-Z0-9][a-zA-Z0-9.-]+$ ]]
+          sed -n '/^-----BEGIN OPENSSH PRIVATE KEY-----$/,/^-----END OPENSSH PRIVATE KEY-----$/p' <<< "$CONNECTION" > "$work/key"
+          awk 'found {print} /^-----END OPENSSH PRIVATE KEY-----$/ {found=1}' <<< "$CONNECTION" > "$work/known_hosts"
+          unset CONNECTION
+          ssh -o BatchMode=yes -o IdentitiesOnly=yes -o StrictHostKeyChecking=yes \
+            -o "UserKnownHostsFile=$work/known_hosts" -o ConnectTimeout=15 \
+            -i "$work/key" "triatao-deploy@$host" publish < "$RUNNER_TEMP/reading.json"
