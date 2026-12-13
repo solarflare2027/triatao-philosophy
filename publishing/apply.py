@@ -110,6 +110,15 @@ def publish(base, patch):
         if not edits:
             print('Already applied')
             return
+        v = os.statvfs(base)
+        free = v.f_bavail * v.f_frsize
+        dirs = sum(1 for _ in os.walk(original, followlinks=False))
+        need = sum(map(len, edits.values())) + dirs * 16384 + 256 * 1024**2
+        print('Available MiB:', free // 1024**2, 'free inodes:', v.f_favail, flush=True)
+        if free < need or (v.f_files and v.f_favail < dirs + len(edits) + 1024):
+            raise RuntimeError('Low disk space or inodes. Release not created')
+        if free < max(2 * 1024**3, v.f_blocks * v.f_frsize // 10):
+            print('::warning::Website disk space below reserve. Review old releases.', flush=True)
         host = select_origin(original)
         prefix = time.strftime('%Y%m%d-%H%M%S-reading-')
         release = Path(tempfile.mkdtemp(prefix=prefix, dir=str(original.parent)))
