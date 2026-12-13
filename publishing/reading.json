@@ -1,33 +1,31 @@
 {
-  "read/becoming/consciousness/index.html": {
-    "before": "ea4b4274678652756265359d8156a356ad4e24b5f1c3138a26ff43ec3def395d",
-    "after": "28472481f393779c8c784c356d548177e4b78da820be9aa5a9dc5197e7093bad",
+  "read/map/index.html": {
+    "before": "89ae24ba9d59a701d07811bd2225e9436e29b1ac5982e0ea13d6d259ec885a60",
+    "after": "fa57acfd92dbca2e4ac83ba4358449866aa6d06f3cfdf85d9418f770a74ec56f",
     "replace": [
       [
-        "身份、信念与意图共同确立自我创造的方向：选择成为谁，理解依据什么，又为何愿意这样行动。",
-        "身份、意图与信念共同确立自我创造的方向。我选择成为谁？想实现什么？哪些信念在支持这份选择？"
-      ],
-      [
-        "身份、信念与意图的选择。",
-        "身份、意图与信念的选择。"
+        "无我，即无我执。忠于生命的方向，不执着于生命的形式。",
+        "生而不有，为而不恃，长而不宰。"
       ]
     ]
   },
-  "search-catalog.js": {
-    "before": "3d8577a0396635c0c9a317d60b4e3481007cd8e4849930b9a402b24ba2e5b15f",
-    "after": "d8fd63a8ede896a1d4a871029c66111cb47a3c40b48f8428d17bbe0d45365faa",
+  "read/wang/index.html": {
+    "before": "94f5266e61e2526ca3a0fb0ffcea2a14cebc4a862c92c29f76a16c84eba797f9",
+    "after": "c48b9a56fc01a0b1f2ca805c1b093940d78ea8c94c4ca21ed8da7fce45d4e480",
     "replace": [
       [
-        "唤醒自己 从惯性的反应中醒来，重新选择如何回应。",
-        "唤醒自己 从被动反应，走向主动创造。 自我觉察 自我接纳 自主选择"
-      ],
+        "无我，即无我执。忠于生命的方向，不执着于生命的形式。",
+        "生而不有，为而不恃，长而不宰。"
+      ]
+    ]
+  },
+  "read/concept/nonattachment/index.html": {
+    "before": "4ae88dad57a27b959feba501906e4f120e9b181ee8a7b8fd7065de53806f3958",
+    "after": "c05befa6f9bcff91f8c6eee302f6cd59f677bd09ceaf59e108f51f1c42c1620c",
+    "replace": [
       [
-        "身份、信念与意图共同确立自我创造的方向：选择成为谁，理解依据什么，又为何愿意这样行动。",
-        "身份、意图与信念共同确立自我创造的方向。我选择成为谁？想实现什么？哪些信念在支持这份选择？"
-      ],
-      [
-        "我选择成为谁 身份 信念 意图",
-        "我选择成为谁 身份 意图 信念"
+        "无我，即无我执。忠于生命的方向，不执着于生命的形式。",
+        "生而不有，为而不恃，长而不宰。"
       ]
     ]
   }
