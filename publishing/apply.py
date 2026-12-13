@@ -6,6 +6,9 @@ import os
 from pathlib import Path
 import re
 import subprocess
+import os
+import shutil
+import stat
 import sys
 import tempfile
 import time
@@ -110,23 +113,32 @@ def publish(base, patch):
         host = select_origin(original)
         prefix = time.strftime('%Y%m%d-%H%M%S-reading-')
         release = Path(tempfile.mkdtemp(prefix=prefix, dir=str(original.parent)))
-        subprocess.run(['cp', '-a', str(original) + '/.', str(release)], check=True)
-        for name, data in edits.items():
-            path = release / name
-            path.write_bytes(data)
-            for suffix in ('.br', '.gz'):
-                cached = Path(str(path) + suffix)
-                if cached.is_file():
-                    cached.unlink()
-        if prepare(release, patch) or current.resolve() != original:
-            raise RuntimeError('Release changed while preparing')
-        print('Previous release:', original.name, flush=True)
-        switch(base, release)
         try:
+            subprocess.run(['cp', '-al', str(original) + '/.', str(release)], check=True)
             for name, data in edits.items():
-                verify_origin(host, current, name, data)
+                path = release / name
+                # Never truncate an inode shared with a live or rollback release.
+                with tempfile.NamedTemporaryFile(dir=str(path.parent), delete=False) as f:
+                    f.write(data)
+                    os.fchmod(f.fileno(), stat.S_IMODE(path.stat().st_mode) & 0o777)
+                os.replace(f.name, path)
+                for suffix in ('.br', '.gz'):
+                    cached = Path(str(path) + suffix)
+                    if cached.is_file():
+                        cached.unlink()
+            if prepare(release, patch) or current.resolve() != original:
+                raise RuntimeError('Release changed while preparing')
+            print('Previous release:', original.name, flush=True)
+            switch(base, release)
+            try:
+                for name, data in edits.items():
+                    verify_origin(host, current, name, data)
+            except BaseException:
+                switch(base, original)
+                raise
         except BaseException:
-            switch(base, original)
+            if current.resolve() == original:
+                shutil.rmtree(release)
             raise
         print('Verified', len(edits), 'files in', release.name)
 
