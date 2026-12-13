@@ -8,36 +8,18 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        os: [ubuntu-24.04, ubuntu-22.04]
+        os: [ubuntu-24.04, windows-2022]
     runs-on: ${{ matrix.os }}
     timeout-minutes: 6
     steps:
       - name: Test public pages with HTTPS and Chrome
+        shell: bash
         run: |
           curl -fsS --max-time 8 https://www.cloudflare.com/cdn-cgi/trace | grep -E '^(loc|colo)=' || true
-          python3 -u - <<'PY'
-          import concurrent.futures, subprocess, socket, re, collections
-          domains=['www.triatao.com','triatao.com','philosophy.triatao.com']
-          for d in domains:
-              try: print('DNS',d,socket.gethostbyname_ex(d))
-              except Exception as e: print(str(e))
-          def get(url):
-              r=subprocess.run(['curl','-sS','--compressed','--max-time','14','-w','\n%{response_code} %{remote_ip} %{http_version} %{time_appconnect} %{time_starttransfer} %{time_total}',url],capture_output=True)
-              body,_,info=r.stdout.rpartition(b'\n')
-              result=info.decode()
-              if r.returncode or not result.startswith('200') or len(body)<400:
-                  print('FAIL',url,result,r.stderr[:160])
-              elif url in targets:print('PAGE',url,result,len(body))
-              return result.split()[0],body
-          targets=['https://'+d+p for d in domains for p in ['/','/read/','/read/essay/','/read/concept/generation/','/cycle/']]
-          with concurrent.futures.ThreadPoolExecutor(3) as pool:
-              print('ENTRY',collections.Counter(r[0] for r in pool.map(get,targets)))
-              _,xml=get('https://www.triatao.com/sitemap.xml')
-              pages=re.findall(r'<loc>(https://www\.triatao\.com/read/[a-zA-Z0-9_/-]*)</loc>',xml.decode(errors='ignore'))[:165]
-              print('READ',collections.Counter(r[0] for r in pool.map(get,pages)))
-          PY
-          for path in /read/ /read/essay/ /read/concept/generation/; do
-            timeout 35 google-chrome --headless --disable-gpu --dump-dom "https://www.triatao.com$path" > /tmp/page 2>/tmp/chrome || true
-            echo "$path $(wc -c </tmp/page)"
-            grep -oE '<title>[^<]+|ERR_[A-Z_]+' /tmp/page | head -3 || true
+          for edge in auto 43.169.13.165 43.169.14.165 43.169.15.165; do
+            args=()
+            if [[ "$edge" != auto ]]; then args=(--resolve "www.triatao.com:443:$edge"); fi
+            for path in /read/ /read/essay/ /read/concept/generation/; do
+              curl -fsS --max-time 12 "${args[@]}" -o /dev/null -w "EDGE $edge $path %{remote_ip} %{http_code} %{time_total}\n" "https://www.triatao.com$path" || echo 'Request failed'
+            done
           done
